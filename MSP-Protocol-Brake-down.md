@@ -2,23 +2,23 @@
 Response Body Brake-down :
 
 Example: 
-$M>\x15v\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xe3
+`$M>\x15v\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xe3`
 
 Deconstruction:
 
-$M = preamble
+`$M` = preamble
 
 `>`  = direction
 
-\x15 = Length (21 bytes)
+`\x15` = Length (21 bytes)
 
-v = Type (118 MSP_WP)
+`v` = Type (118 MSP_WP)
 
 You can get all the definitions of the codes [here](https://github.com/iNavFlight/inav/blob/master/src/main/msp/msp_protocol.h).
 
-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00 = payload
+`\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00` = payload
 
-\xe3 = checksum
+`\xe3` = checksum
 
 How To extract data from the payload:
 If you want to decode the payload the first step you have to look at the [iNav MSP code](https://github.com/iNavFlight/inav/blob/03a5c1922a7c06e18d33de9d0cc09c709b37fcc6/src/main/fc/fc_msp.c) and search for the type of message you want to receive (in this example code 118, i.e. MSP_WP).
